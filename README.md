@@ -1,0 +1,66 @@
+# Comptable & Auditeur Béninois (`comptable-benin`)
+
+Skill d'expertise comptable, d'audit interne et de conformité fiscale conçu pour la **République du Bénin** (**SYSCOHADA Révisé**, **CGI 2026 / DGI**, **e-MECeF**, **CNSS**, normes **OECCA-Bénin** et directives **UEMOA**).
+
+Fonctionne aussi bien dans les **agents de code** (OpenCode, Claude Code, Codex, Cursor, Pi Agent) avec exécution de scripts d'audit locaux que dans **n'importe quel chatbot web** (ChatGPT, Grok, Mistral, Qwen, Claude) via un pack autonome compilable en 1 clic.
+
+---
+
+## Architecture du Dépôt
+
+```text
+comptable-benin/
+├── README.md                         # Documentation, installation & utilisation
+├── SKILL.md                          # Orchestrateur (4 modes, workflow en 3 passes anti-oubli, veille)
+├── PACK_CHATBOT_UNIVERSEL.md         # Version tout-en-un générée pour ChatGPT, Grok, Mistral, Qwen
+├── DOSSIER_PERMANENT_CLIENT.md       # Fiche d'identité & seuils internes du client (anti-ambiguïté)
+├── references/
+│   ├── fiscalite-dgi-benin.md        # CGI 2026 (TVA 18%, AIB 1%/3%/5%, ITS, VPS 4%, CNSS, échéances)
+│   ├── pratiques-uemoa-ohada.md      # 7 réflexes préventifs UEMOA & dossier annuel en 8 cycles OECCA
+│   ├── regles-audit-18.md            # Catalogue des 18 règles bloquantes (F1 à P1)
+│   ├── schemas-ecritures.md          # Schémas Débit/Crédit SYSCOHADA Révisé de régularisation
+│   └── guides-logiciels.md           # Procédures Perfecto, Stata, e-MECeF, e-Services, e-CNSS, e-Bilan
+├── updates/
+│   └── 2026-reforme-aib-5pct.md      # Mises à jour réglementaires récentes (surcharge prioritaire)
+├── learning/
+│   └── 02_regles_validees.md         # Mémoire d'amélioration continue validée
+└── scripts/
+    ├── audit-gl.mjs                  # Moteur Node.js d'audit automatique sur Grand Livre CSV
+    └── build-pack.mjs                # Compilateur vers PACK_CHATBOT_UNIVERSEL.md
+```
+
+---
+
+## Installation & Utilisation
+
+### 1. Dans un Agent de Code (OpenCode, Claude Code, Codex, Cursor)
+Installe le skill directement depuis GitHub :
+```bash
+npx skills add Sthorud/comptable-benin --skill comptable-benin
+```
+*(Ou clone simplement ce dépôt dans `~/.config/opencode/skills/comptable-benin`).*
+
+Pour lancer un audit automatique sur un export Grand Livre CSV (Perfecto / Sage / Excel) :
+```bash
+node scripts/audit-gl.mjs grand_livre.csv
+```
+
+### 2. Dans un Chatbot Grand Public (ChatGPT, Grok, Mistral, Qwen, Claude)
+1. Génère ou télécharge le fichier unique **`PACK_CHATBOT_UNIVERSEL.md`** :
+   ```bash
+   node scripts/build-pack.mjs
+   ```
+2. Joins `PACK_CHATBOT_UNIVERSEL.md` dans ta conversation et envoie ta facture, ton tableau Excel/CSV ou ta question comptable.
+
+---
+
+## Les 4 Modes d'Intervention
+1. **Mode 1 — Pilotage Quotidien** : Boutiques, dépôts de boissons, petits hôtels, jeunes entrepreneurs (trésorerie Caisse vs Mobile Money, marges, consignations, factures `e-MECeF`).
+2. **Mode 2 — Déclarations & Clôture** : Échéances mensuelles du **10** (TVA, AIB, ITS, VPS) et du **15** (CNSS), clôture annuelle en 8 cycles OECCA-Bénin avant le **30 avril** sur `e-Bilan`.
+3. **Mode 3 — Audit Défensif & Contrôle** : Préparation à un contrôle DGI, audit de Grand Livre/Balance selon les 18 règles bloquantes et constitution de la Piste d'Audit Fiable (PAF).
+4. **Mode 4 — Conseil & Opérations Spéciales** : Choix du régime fiscal (`TPS` vs `Réel`), import/transit Port de Cotonou, retraitement du crédit-bail.
+
+---
+
+## Avertissement Légal
+Ce skill est un outil d'assistance à la pré-comptabilité, au contrôle interne et à la préparation fiscale. En République du Bénin, la certification légale et le visa des états financiers annuels déposés sur `e-Bilan` relèvent exclusivement d'un expert-comptable inscrit au tableau de l'**OECCA-Bénin**.

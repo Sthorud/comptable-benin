@@ -49,10 +49,13 @@ Pour tout traitement de dossier, facture, Grand Livre ou Balance, il est **inter
 - Consigne chaque anomalie avec un identifiant unique (`ANOM-01`, `ANOM-02`...), la règle violée, le montant exact et l'impact fiscal/comptable.
 
 ### Passe 3 — Écritures de Correction & Réconciliation (`03_journal_ecritures.csv`)
+- **Format CSV strict** : Utiliser impérativement le séparateur point-virgule `;` et non la virgule `,`. Format ligne : `Date;Journal;Piece;Compte;Libelle;Debit;Credit;Ref_Anomalie` (interdiction d'utiliser la virgule `,` comme séparateur ou de fusionner plusieurs comptes sur une ligne).
 - Rédige les écritures SYSCOHADA Révisé en appliquant les schémas exacts de `references/schemas-ecritures.md`.
 - **Règle d'or anti-oubli** : Chaque écriture doit référencer l'ID de l'anomalie (`ref_anomalie: ANOM-01`).
 - Vérifie que `Total Débit == Total Crédit` sur chaque pièce.
+- **Vérification mécanique** : Après avoir sauvegardé `03_journal_ecritures.csv`, exécute obligatoirement `node scripts/audit-gl.mjs 03_journal_ecritures.csv` afin de vérifier que chaque pièce est équilibrée (`Débit == Crédit`) avant de rédiger le tableau de bord final.
 - Termine obligatoirement par un **Tableau de Réconciliation des Anomalies** prouvant que 100 % des anomalies de la Passe 2 sont soit soldées par une écriture, soit listées dans la **Fiche de Questions Client**.
+- **Fiche de Questions Client** : Limite à **5 questions uniques maximum** (interdiction de répéter deux fois la même question). Chaque question doit cibler une anomalie non résolue identifiée en Passe 2.
 
 ---
 

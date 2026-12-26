@@ -138,7 +138,7 @@ for (const [piece, rows] of byPiece.entries()) {
 
 // Contrôles ligne par ligne et soldes par compte
 const seenDup = new Set();
-const caisseEntries = [];
+const caissesParCompte = new Map();
 const soldesParCompte = new Map();
 
 for (const e of entries) {
@@ -148,9 +148,10 @@ for (const e of entries) {
   prev.credit += e.credit;
   soldesParCompte.set(e.compte, prev);
 
-  // T1 : Collecte mouvements Caisse 571
+  // T1 : Collecte mouvements Caisse 571 par sous-compte
   if (e.compte.startsWith('571')) {
-    caisseEntries.push(e);
+    if (!caissesParCompte.has(e.compte)) caissesParCompte.set(e.compte, []);
+    caissesParCompte.get(e.compte).push(e);
   }
 
   // T2 : Doublons exacts (Compte + Date + Montant)
@@ -161,8 +162,13 @@ for (const e of entries) {
   }
   seenDup.add(dupKey);
 
-  // F5 : Règlement fournisseur en espèces > 100 000 FCFA
-  if (e.compte.startsWith('571') && e.credit > 100000) {
+  // F5 : Règlement fournisseur en espèces > 100 000 FCFA, hors transferts internes (52/57/585)
+  const pieceRows = byPiece.get(e.piece) || [];
+  const hasTresorerieContrepartie = pieceRows.some(r =>
+    r.debit > 0 && r.lineNum !== e.lineNum &&
+    (r.compte.startsWith('52') || r.compte.startsWith('57') || r.compte.startsWith('585'))
+  );
+  if (e.compte.startsWith('571') && e.credit > 100000 && !hasTresorerieContrepartie) {
     addAnom('F5', 'ALERTE FISCALE', `Décaissement espèces > 100 000 FCFA (${e.credit} FCFA le ${e.date}, Pièce "${e.piece}") → Risque rejet déductibilité CGI Bénin.`, e.lineNum);
   }
 
@@ -189,14 +195,17 @@ for (const e of entries) {
   }
 }
 
-// T1 : Contrôle chronologique Caisse négative
-caisseEntries.sort((a, b) => a.date.localeCompare(b.date) || a.lineNum - b.lineNum);
-let soldeCaisse = 0;
-for (const c of caisseEntries) {
-  soldeCaisse += c.debit - c.credit;
-  if (soldeCaisse < -0.5) {
-    addAnom('T1', 'BLOQUANT', `Caisse négative détectée le ${c.date} (Pièce "${c.piece}") : solde cumulé = ${soldeCaisse.toLocaleString('fr-FR')} FCFA.`, c.lineNum);
-    break;
+// T1 : Contrôle chronologique Caisse négative, séparément par sous-compte
+for (const compte of [...caissesParCompte.keys()].sort()) {
+  const caisseEntries = caissesParCompte.get(compte);
+  caisseEntries.sort((a, b) => a.date.localeCompare(b.date) || a.lineNum - b.lineNum);
+  let soldeCaisse = 0;
+  for (const c of caisseEntries) {
+    soldeCaisse += c.debit - c.credit;
+    if (soldeCaisse < -0.5) {
+      addAnom('T1', 'BLOQUANT', `Caisse ${compte} négative détectée le ${c.date} (Pièce "${c.piece}") : solde cumulé = ${soldeCaisse.toLocaleString('fr-FR')} FCFA.`, c.lineNum);
+      break;
+    }
   }
 }
 

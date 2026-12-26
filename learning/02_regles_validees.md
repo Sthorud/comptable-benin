@@ -14,3 +14,17 @@
    - *Condition* : Annulation d'un doublon (`T2`) ou d'une vente saisie à la mauvaise date (`F4`).
    - *Action SYSCOHADA* : Pratiquer l'extourne en négatif (mêmes colonnes Débit/Crédit précédées du signe `-`) plutôt que l'inversion Débit/Crédit.
    - *Justification* : Conforme au SYSCOHADA Révisé et préserve la lisibilité des masses de la Balance Générale.
+4. **Régime TPS & VPS** :
+   - *Condition* : Entreprise soumise à la Taxe Professionnelle Synthétique (TPS).
+   - *Action SYSCOHADA / fiscale* : La TPS libère du Versement Patronal sur Salaires (VPS 4 %) et l'entreprise n'est pas assujettie à la TVA ; facturer en Groupe E e-MECeF et ne comptabiliser ni VPS (`6413`) ni TVA collectée/déductible (`443x`/`445x`).
+   - *Justification* : La TPS est un impôt synthétique libératoire ; réclamer le VPS ou de la TVA à une entreprise TPS fausse les déclarations et les charges.
+5. **Vérification des sommes d'entrée** :
+   - *Condition* : Un tableau source annonce un total qui semble différer de la somme de ses lignes (masse salariale, chiffre d'affaires, dépenses, etc.).
+   - *Action SYSCOHADA* : Recalculer l'addition exacte ligne par ligne avant de signaler un écart de total ou de calculer des retenues ; retenir le total détaillé justifié et porter l'écart en question client.
+   - *Justification* : Évite de comptabiliser ou de calculer des retenues sur un total erroné (cas terrain : 655 000 F annoncés contre 590 000 F détaillés).
+
+## Règle 9 (Plafond espèces 100 000 FCFA — Règle F5) :
+Le plafond légal de paiement en espèces de 100 000 FCFA s'applique **uniquement aux décaissements fournisseurs/prestataires** (Crédit `571`), jamais aux encaissements de ventes clients (Débit `571`).
+
+## Règle 10 (Cohérence Marge Brute & EBITDA) :
+Ne jamais afficher une Marge Brute égale au Chiffre d'Affaires. Calculer obligatoirement : `Marge Brute = Ventes HT (70x) - Achats consommés (601 + 602 ± Variation de stocks 6031)`.

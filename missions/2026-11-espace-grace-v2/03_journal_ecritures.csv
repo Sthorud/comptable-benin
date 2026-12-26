@@ -1,0 +1,17 @@
+Date;Journal;Piece;Compte;Libelle;Debit;Credit;Ref_Anomalie
+2026-11-30;OD;ANOM-01;628;Recettes photocopies coupure internet sans ticket e-MECeF (90 k) ;90000;0;ANOM-01
+2026-11-30;OD;ANOM-03;4011;Fournisseur papeterie AIB 1 % (410 k HT) ;4100;0;ANOM-03
+2026-11-30;OD;ANOM-03;4478;AIB � reverser DGI avant 10/12 ;0;4100;ANOM-03
+2026-11-30;OD;ANOM-04;5711;D�p�ts clients UV mandatiaires (46,5 M) - pas de 706 d�ontologie R�gle 11 ;46500000;0;ANOM-04
+2026-11-30;OD;ANOM-04;5721;Float MTN MoMo - d�p�ts clients UV mandatiaires (total 46,5 M ventil� MTN 28,5M + Moov 11,2M + Celtiis 6,8M) ;0;46500000;ANOM-04
+2026-11-30;OD;ANOM-06;241;Onduleur+batterie solaire 310 k > seuil 250 k immobilisation ;310000;0;ANOM-06
+2026-11-30;OD;ANOM-06;5211;Virement BOA paiement onduleur+solar ;0;310000;ANOM-06
+2026-11-30;OD;ANOM-09;6813;Dotations amortissements novembre (ligne mensuelle) ;25000;0;ANOM-09
+2026-11-30;OD;ANOM-09;2844;Amortissements mobilier/immobilisations report�s ;0;25000;ANOM-09
+2026-11-30;OD;ANOM-10;601;Consommations papeterie stock (320 k initial - 290 k final) ;30000;0;ANOM-10
+2026-11-30;OD;ANOM-10;311;Stock papeterie 30/11 constat� 290 k ;0;30000;ANOM-10
+2026-11-30;OD;ANOM-11;6478;Manquant 2 faux billets 10 000 F (20 k) ;20000;0;ANOM-11
+2026-11-30;OD;ANOM-11;658;Manquant caisse justifi� / � d�clarer DGI ;0;20000;ANOM-11
+2026-11-30;OD;ANOM-14;4081;FNP SBEE consommation novembre estim�e 85 k ;85000;0;ANOM-14
+2026-11-30;OD;ANOM-14;6052;Estimation �lectricit� SBEE novembre HT 85 k ;0;85000;ANOM-14
+2026-11-30;OD;ANOM-01;5711;Recettes photocopies jour coupure enregistr�es ;0;90000;ANOM-01

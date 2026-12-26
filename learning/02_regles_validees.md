@@ -28,3 +28,17 @@ Le plafond lÃ©gal de paiement en espÃ¨ces de 100 000 FCFA s'applique **uniquemen
 
 ## RÃ¨gle 10 (CohÃ©rence Marge Brute & EBITDA) :
 Ne jamais afficher une Marge Brute Ã©gale au Chiffre d'Affaires. Calculer obligatoirement : `Marge Brute = Ventes HT (70x) - Achats consommÃ©s (601 + 602 Â± Variation de stocks 6031)`.
+11. **Comptabilité des Agences Mobile Money / Transfert d'argent (Statut de Mandataire)** :
+   - *Condition* : Opérations de dépôts (Cash-In) et retraits (Cash-Out) MTN MoMo, Moov Money, Celtiis Cash ou transfert d'argent.
+   - *Action SYSCOHADA* : Ne jamais enregistrer les montants déposés ou retirés par les clients en Chiffre d'Affaires (706) ni en Produits Constatés d'Avance (477). Enregistrer les dépôts en Débit 5711 (Caisse) / Crédit 572x (Float UV) et les retraits en Débit 572x (Float UV) / Crédit 5711 (Caisse). Seules les **commissions nettes/brutes versées par l'opérateur** constituent le Chiffre d'Affaires (706).
+   - *Justification* : Évite de gonfler artificiellement le chiffre d'affaires annuel au-delà du seuil TPS de 50 000 000 FCFA.
+
+12. **Ventes de crédits d'appel / forfaits internet & Commissions opérateurs (AIB subi 4492)** :
+   - *Condition* : Encaissement de commissions opérateurs avec retenue à la source et revente de crédits/forfaits.
+   - *Action SYSCOHADA / DGI* : Comptabiliser la commission brute en Crédit 706, le montant net crédité sur le float en Débit 572x, et la retenue AIB opérée par l'opérateur en Débit 4492 (AIB subi). Pour la revente de crédits/forfaits, enregistrer l'achat d'UV revendeur en 601/604 et la vente en 701/706.
+   - *Justification* : Garantit la concordance exacte avec les relevés partenaires MTN/Moov/Celtiis.
+
+13. **Loyers commerciaux & Impôt sur le Revenu Foncier (IRF — Bénin)** :
+   - *Condition* : Paiement d'un loyer commercial (622 ou 6222) à un propriétaire bailleur (personne physique ou morale).
+   - *Action SYSCOHADA / DGI* : Vérifier l'obligation de retenue à la source d'IRF selon le régime du locataire et le statut du bailleur (compte 4478 à reverser avant le 10 du mois suivant). Si locataire TPS : pas d'IRF. Si locataire Réel : retenue IRF applicable selon barème progressif.
+   - *Justification* : Évite les rappels d'IRF et majorations lors d'un contrôle DGI.

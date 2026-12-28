@@ -1,0 +1,27 @@
+Date;Journal;Piece;Compte;Libelle;Debit;Credit;Ref_Anomalie
+2026-12-31;OD;ANOM-01;445;TVA collectée sur revenues Ministère (360 k) ;360000;0;ANOM-01
+2026-12-31;OD;ANOM-01;445;TVA reportée année 2026 (360 k) ;0;360000;ANOM-01
+2026-12-31;OD;ANOM-01;4492;AIB 1 % Ministre (20 k) ;20000;0;ANOM-01
+2026-12-31;OD;ANOM-01;4492;AIB reportée année 2026 (20 k) ;0;20000;ANOM-01
+2026-12-31;OD;ANOM-02;4621;Rectification frais formation 3 M F CA (depuis 4621) ;3000000;0;ANOM-02
+2026-12-31;OD;ANOM-02;706;CA formation apprenties réintégrée 3 M F ;0;3000000;ANOM-02
+2026-12-31;OD;ANOM-03;4492;AIB 1 % produits capillaires (34 k sur 3,4 M HT) ;34000;0;ANOM-03
+2026-12-31;OD;ANOM-03;4478;AIB reversée DGI 34 k avant 10/12 ;0;34000;ANOM-03
+2026-12-31;OD;ANOM-04;4492;AIB 5 % frais livraison moto (97,5 k sur 1,95 M) ;97500;0;ANOM-04
+2026-12-31;OD;ANOM-04;4478;AIB reversée DGI 97,5 k avant 10/12 ;0;97500;ANOM-04
+2026-12-31;OD;ANOM-05;641;Retenue ITS gérante 7,2 M F (714 k barème progressif) ;714000;0;ANOM-05
+2026-12-31;OD;ANOM-05;5211;Rectification gérante rémunération 7,2 M F non déclarée ;0;714000;ANOM-05
+2026-12-31;OD;ANOM-05;641;Retenue CNSS salariale gérante (259,2 k) ;259200;0;ANOM-05
+2026-12-31;OD;ANOM-05;5211;Rectification gérante CNSS salariale ;0;259200;ANOM-05
+2026-12-31;OD;ANOM-05;641;Retenue CNSS patronale gérante (1 108 800) ;1108800;0;ANOM-05
+2026-12-31;OD;ANOM-05;5211;Rectification gérante CNSS patronale ;0;1108800;ANOM-05
+2026-12-31;OD;ANOM-05;641;Retenue VPS 4 % gérante (288 k régime réel) ;288000;0;ANOM-05
+2026-12-31;OD;ANOM-05;5211;Rectification gérante VPS 4 % ;0;288000;ANOM-05
+2026-12-31;OD;ANOM-06;706;CA 3,5 M F perruques Live MoMo perso réintégration ;3500000;0;ANOM-06
+2026-12-31;OD;ANOM-06;5721;MoMo personnel gérante 3,5 M F encaissé sans facture ;0;3500000;ANOM-06
+2026-12-31;OD;ANOM-07;6813;Dotations amortissements immeuble 2026 (5% 30 M) ;1500000;0;ANOM-08
+2026-12-31;OD;ANOM-07;2844;Dotations amortissements reportées immeuble ;0;1500000;ANOM-08
+2026-12-31;OD;ANOM-08;6813;Dotations amortissements véhicule SUV 2026 (5 ans) ;500000;0;ANOM-08
+2026-12-31;OD;ANOM-08;2844;Dotations amortissements reportées véhicule ;0;500000;ANOM-08
+2026-12-31;OD;ANOM-10;641;Retenue ITS salaries non déclarées 2026 (2 M F estimé) ;2000000;0;ANOM-10
+2026-12-31;OD;ANOM-10;5211;Rectification salaries non déclarées 2026 ;0;2000000;ANOM-10

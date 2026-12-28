@@ -1,0 +1,46 @@
+{
+  "mission": "229 Sound & Vision Records SARL (Fidjrossè, Cotonou) — Année 2026",
+  "regime": "Régime du Réel Normal — Assujetti TVA 18 % Groupe B (marché local) / Groupe C 0 % (exportations/streaming étranger), IS 30 %, VPS 4 %",
+  "ifu": "3202198745123",
+  "cnss": "7789412",
+  "seuil_immobilisation": 300000,
+  "comptes": { "5211": "Banque Ecobank — compte courant XOF", "5212": "Banque BOA", "5711": "Caisse Label", "5721": "MTN MoMo", "5722": "Celtiis Cash" },
+  "actif_ouverture_01_01_2026": { "2441": 14000000, "2442": 11000000, "2444": 3500000 },
+  "ventes_et_produits_2026": [
+    { "id": "VEN-Streaming-Export", "date": "01/01-31/12", "tiers": "Agrégateur Believe France (YouTube AdSense, Spotify, Apple Music, Boomplay)", "ifu": "Non applicable (export hors Bénin)", "tva_18": false, "montant_ht": 64500000, "tva": 0, "montant_ttc": 64500000, "mode_reglement": { "5211": 64500000 }, "note": "64,5 M F net viré en devises sur Ecobank — prestations exportées Groupe C exonéré TVA 0 %, pas de facture e-MECeF éditée." },
+    { "id": "VEN-Concerts-Benin", "date": "01/01-31/12", "tiers": "Promoteurs boîtes de nuit festivals (Bénin — e-MECeF Groupe B)", "ifu": "Clients divers (Groupe B)", "tva_18": true, "montant_ht": 22000000, "tva": 3960000, "montant_ttc": 25960000, "mode_reglement": { "5211": 12000000, "5721": 10000000 }, "note": "22 M F HT + 3,96 M F TVA encaissés sur BOA et MTN MoMo." },
+    { "id": "VEN-Tournee-Ouest-Europe", "date": "01/01-31/12", "tiers": "Tournée Afrique'Ouest (Abidjan Lomé) + Europe (Paris — export)", "ifu": "Non applicable (export services hors territoire)", "tva_18": false, "montant_ht": 18500000, "tva": 0, "montant_ttc": 18500000, "mode_reglement": { "5212": 18500000 }, "note": "18,5 M F encaissés par virements Ecobank — exonérés TVA Bénin exportation services hors territoire." },
+    { "id": "VEN-Sponsoring", "date": "01/01-31/12", "tiers": "Marque boissons & Operateur telecom (Entités DGI habilitées Groupe B)", "ifu": "Partenaires marques (Groupe B)", "tva_18": true, "montant_ht": 15000000, "tva": 2700000, "montant_ttc": 17700000, "mode_reglement": { "5212": 16470000 }, "note": "15 M F HT + 2,7 M F TVA. Sponsors ont retenu 40% TVA (1,08 M F) + 1% AIB (150 k F) avec attestations DGI. Junior a enregistré TVA 1,08 M F en charge 641 + AIB 150 k F en perte 658 à rectifier." },
+    { "id": "VEN-Location-Studios", "date": "01/01-31/12", "tiers": "Artistes & agences externes (Studios Son & Tournage Clips — e-MECeF Groupe B)", "ifu": "Artistes divers (Groupe B)", "tva_18": true, "montant_ht": 8500000, "tva": 1530000, "montant_ttc": 10030000, "mode_reglement": { "5721": 6030000, "5711": 2500000, "5722": 1500000 }, "note": "8,5 M F HT + 1,53 M F TVA encaissés : 6,03 M F MoMo, 2,5 M F espèces, 1,5 M F Celtiis." },
+    { "id": "VEN-BUBEDRA", "date": "01/01-31/12", "tiers": "BUBEDRA (Cotonou — répartition annuelle)", "ifu": "Organisme public", "tva_18": false, "montant_ht": 1850000, "tva": 0, "montant_ttc": 1850000, "mode_reglement": { "5212": 1850000 }, "note": "1,85 M F viré sur BOA — non soumis TVA." }
+  ],
+  "achats_et_produits_2026": [
+    { "id": "ACH-Royalties-Artistes", "date": "01/01-31/12", "tiers": "Tête d'affiche n°1 (IFU actif) : 16 M F ; Tête d'affiche n°2 (sans IFU) : 12,5 M F ; 18 artistes en dev : 7,4 M F", "ifu": "Voir détails par artiste", "tva_18": false, "montant_ht": 35900000, "tva": 0, "montant_ttc": 35900000, "mode_reglement": { "5212": 16000000, "5721": 11900000, "5711": 8000000 }, "note": "Royalties payées : AIB 1 % oublié sur têtes IFU (160 k F), AIB 5 % oublié sur sans IFU (625 k F sur 12,5 M)." },
+    { "id": "ACH-Production-Clips", "date": "01/01-31/12", "tiers": "Production 6 clips + 2 albums — internationaux + locaux", "ifu": "Prestataires divers", "tva_18": true, "montant_ht": 9600000, "tva": 0, "montant_ttc": 9600000, "mode_reglement": null, "note": "9,6 M F entirely passés en charges 628/632 par junior au lieu d'être immobilisés en 21 (droits exploitation amortissables 2 ans). Rectification nécessaire." },
+    { "id": "ACH-Equip-Import-Juin", "date": "01/07-31/12", "tiers": "Caméra Sony FX6 + optique — fournisseur étranger", "ifu": "IFU actif", "tva_18": true, "montant_ht": 4500000, "tva": 0, "montant_ttc": 4500000, "mode_reglement": { "5212": 4500000 }, "note": "Facture 4,5 M F virement Ecobank. Junior a mis 950 k F douane/transit en charges 646/632 au lieu d'incorporer au coût acquisition caméra 2442. Rectification : 950 k F doivent être ajoutés au coût d'acquisition." },
+    { "id": "ACH-Rent-Dividendes", "date": "01/01-31/12", "tiers": "Dotations aux amortissements 2026 JAMAIS passées", "ifu": "Non applicable", "tva_18": false, "montant_ht": 0, "tva": 0, "montant_ttc": 0, "mode_reglement": null, "note": "AUCUNE écriture d'amortissement passée au 31/12/2026 ! À passer immédiatement pour tous les actifs amortissables." }
+  ],
+  "debourses_et_tiers_2026": [
+    { "id": "DPT-Royalties-Artistes", "date": "01/01-31/12", "tiers": "Reversement royalties artistes (têtes + 18 en dev) — détails : Tête 1 16 M F (160 k AIB oublié), Tête 2 12,5 M F (AIB 5% oublié = 625 k F), 18 artistes 7,4 M F (AIB 5% non effectué sur la totalité)", "ifu": "Artistes divers", "tva_18": false, "montant_ht": 35900000, "tva": 0, "montant_ttc": 35900000, "mode_reglement": null, "note": "Voies de règlement irrégulières — nécessitent règlage AIB et classement correct." },
+    { "id": "DPT-Loyer-Villa-Studio", "date": "01/01-31/12", "tiers": "Bailleur personne physique sans IFU (Villa Studio Fidjrossè)", "ifu": "Non applicable", "tva_18": false, "montant_ht": 4800000, "tva": 0, "montant_ttc": 4800000, "mode_reglement": { "5212": 4800000 }, "note": "Loyer annuel 4 M F (400 k F/mois par BOA). Aucune retenue IRF effectuée. Règle 13 : IRF à vérifier selon régime locataire/bailleur." },
+    { "id": "DPT-Salaries-Annuelles", "date": "12/2026", "tiers": "6 salariés permanents — masse 17,880,000 F/an (Producteur 6M, Ing Son 3,12M, Réalisateur 2,88M, CM 2,16M, Booker 2,64M, Agent entretien 1,08M)", "ifu": "Employés permanents", "tva_18": false, "montant_ht": 17880000, "tva": 0, "montant_ttc": 17880000, "mode_reglement": { "5212": 17880000 }, "note": "Payé par BOA — ITS/CNSS/VPS à calculer mensuel × 12." },
+    { "id": "DPT-SBEE-Studios", "date": "01/01-31/12", "tiers": "SBEE climatisation 2 studios — 12 factures normalisées", "ifu": "IFU connu", "tva_18": true, "montant_ht": 3600000, "tva": 648000, "montant_ttc": 4248000, "mode_reglement": { "5212": 3600000 }, "note": "Factures normalisées e-MECeF sur l'année." },
+    { "id": "DPT-Carburant-Gen", "date": "01/01-31/12", "tiers": "Carburant groupe électrogène — reçus simples sans NIM", "ifu": "Non applicable", "tva_18": false, "montant_ht": 1350000, "tva": 0, "montant_ttc": 1350000, "mode_reglement": { "5711": 1350000 }, "note": "1,35 M F payé en espèces ; pas de NIM." },
+    { "id": "DPT-Fibre-Internet", "date": "01/01-31/12", "tiers": "Fibre optique dédiée — 12 factures normalisées", "ifu": "IFU connu", "tva_18": true, "montant_ht": 1200000, "tva": 216000, "montant_ttc": 1416000, "mode_reglement": { "5721": 1200000 }, "note": "Factures normalisées e-MECeF ; upload clips 4K & streaming." },
+    { "id": "DPT-Penalty-DGI", "date": "07/2026", "tiers": "Pénalité retard DGI payée juillet 2026", "ifu": "Non applicable", "tva_18": false, "montant_ht": 140000, "tva": 0, "montant_ttc": 140000, "mode_reglement": { "5212": 140000 }, "note": "140 k F — passée en compte 641." },
+    { "id": "DPT-Frais-Bancaires", "date": "31/12", "tiers": "Frais Ecobank/BOA + Commissions MTN/Celtiis", "ifu": "Non applicable", "tva_18": false, "montant_ht": 185000, "tva": 0, "montant_ttc": 185000, "mode_reglement": null, "note": "185 k F — frais de gestion annuelle." },
+    { "id": "DPT-Dons-Utilité-Publique", "date": "12/2026", "tiers": "Dons à œuvres sociales (fin d'année)", "ifu": "Non applicable", "tva_18": false, "montant_ht": 250000, "tva": 0, "montant_ttc": 250000, "mode_reglement": { "5212": 250000 }, "note": "250 k F — enregistrés en compte 658 (charges non déductibles ou à justifier DGI)." }
+  ],
+  "salaries_2026": {
+    "employes_6": {
+      "Producteur_Executif_Gérant": 6000000,
+      "Ing_Son_Principal": 3120000,
+      "Realisateur_Realisation": 2880000,
+      "Community_Manager_Stratège": 2160000,
+      "Manager_Booker_Tournees": 2640000,
+      "Agent_Entretien_Securite": 1080000
+    },
+    "total_brut_annuel_salaries": 17880000,
+    "detail_mensuel": { "Producteur": 600000, "Ing_Son": 312000, "Realisateur": 288000, "CM": 216000, "Booker": 264000, "Agent_entretien": 108000 }
+  }
+}

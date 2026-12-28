@@ -1,0 +1,45 @@
+Date;Journal;Piece;Compte;Libelle;Debit;Credit;Ref_Anomalie
+2026-12-31;OD;ANOM-01;5211;Facture export streaming Groupe C 0% - produits percus;64500000;0;ANOM-01
+2026-12-31;OD;ANOM-01;706;CA export streaming Groupe C exonere TVA;0;64500000;ANOM-01
+2026-12-31;OD;ANOM-02A;411;Reclassement TVA retenue sponsor 40% en creance;1080000;0;ANOM-02
+2026-12-31;OD;ANOM-02A;641;Annulation charge 641 TVA retenue sponsor;0;1080000;ANOM-02
+2026-12-31;OD;ANOM-02B;4457;TVA reportee sponsor attestation DGI NIM;1080000;0;ANOM-02
+2026-12-31;OD;ANOM-02B;411;Solde creance TVA sponsor;0;1080000;ANOM-02
+2026-12-31;OD;ANOM-02C;411;Reclassement AIB subi sponsor en creance;150000;0;ANOM-02
+2026-12-31;OD;ANOM-02C;658;Annulation perte 658 AIB sponsor;0;150000;ANOM-02
+2026-12-31;OD;ANOM-02D;4492;AIB subi sponsor 1% creance DGI;150000;0;ANOM-02
+2026-12-31;OD;ANOM-02D;411;Solde AIB subi sponsor;0;150000;ANOM-02
+2026-12-31;OD;ANOM-03;4091;AIB 1% royalties artiste IFU actif 16 M;160000;0;ANOM-03
+2026-12-31;OD;ANOM-03;4478;AIB 1% retenu royalties a reverser DGI;0;160000;ANOM-03
+2026-12-31;OD;ANOM-04A;4091;AIB 5% royalties artiste sans IFU 12,5 M;625000;0;ANOM-04
+2026-12-31;OD;ANOM-04A;4478;AIB 5% retenu royalties a reverser DGI;0;625000;ANOM-04
+2026-12-31;OD;ANOM-04B;4091;AIB 5% royalties 18 artistes en dev 7,4 M;370000;0;ANOM-04
+2026-12-31;OD;ANOM-04B;4478;AIB 5% retenu artistes a reverser DGI;0;370000;ANOM-04
+2026-12-31;OD;ANOM-05A;214;Immobilisation droits exploitation clips et albums;9600000;0;ANOM-05
+2026-12-31;OD;ANOM-05A;628;Reclassement production clips en immobilisation;0;9600000;ANOM-05
+2026-12-31;OD;ANOM-05B;6813;Dotation amortissement droits exploitation 2026;4800000;0;ANOM-05
+2026-12-31;OD;ANOM-05B;2814;Amortissement droits exploitation 2 ans;0;4800000;ANOM-05
+2026-12-31;OD;ANOM-06;2442;Incorporation frais accessoires camera au cout 2442;950000;0;ANOM-06
+2026-12-31;OD;ANOM-06;646;Reclassement frais accessoires camera en immobilisation;0;950000;ANOM-06
+2026-12-31;OD;ANOM-07A;622;Retenue IRF loyer studio 54 k x 12;648000;0;ANOM-07
+2026-12-31;OD;ANOM-07A;411;Retenue IRF a refacturer bailleur;0;648000;ANOM-07
+2026-12-31;OD;ANOM-07B;411;Solde retenue IRF bailleur;648000;0;ANOM-07
+2026-12-31;OD;ANOM-07B;4478;IRF retenu loyer a reverser DGI;0;648000;ANOM-07
+2026-12-31;OD;ANOM-08A;6411;Retenue ITS salaries 2026 barème progressif;1356000;0;ANOM-08
+2026-12-31;OD;ANOM-08A;4471;ITS salaires a reverser DGI;0;1356000;ANOM-08
+2026-12-31;OD;ANOM-08B;6413;CNSS salariale 3,6% masse salaries;643680;0;ANOM-08
+2026-12-31;OD;ANOM-08B;4311;CNSS salariale a reverser;0;643680;ANOM-08
+2026-12-31;OD;ANOM-08C;6413;CNSS patronale 15,4% masse salaries;2753520;0;ANOM-08
+2026-12-31;OD;ANOM-08C;4311;CNSS patronale a reverser;0;2753520;ANOM-08
+2026-12-31;OD;ANOM-08D;6414;VPS 4% masse salaries 2026;715200;0;ANOM-08
+2026-12-31;OD;ANOM-08D;4471;VPS a reverser DGI;0;715200;ANOM-08
+2026-12-31;OD;ANOM-09;6411;Redevance ORTB mars et juin 2026;10000;0;ANOM-09
+2026-12-31;OD;ANOM-09;4471;Redevance ORTB a reverser;0;10000;ANOM-09
+2026-12-31;OD;ANOM-10A;6813;Dotation amortissement equipements studio son 2026;2800000;0;ANOM-10
+2026-12-31;OD;ANOM-10A;2841;Amortissement equipements studio son;0;2800000;ANOM-10
+2026-12-31;OD;ANOM-10B;6813;Dotation amortissement equipements studio video 2026;2200000;0;ANOM-10
+2026-12-31;OD;ANOM-10B;2842;Amortissement equipements studio video;0;2200000;ANOM-10
+2026-12-31;OD;ANOM-10C;6813;Dotation amortissement mobilier informatique 2026;700000;0;ANOM-10
+2026-12-31;OD;ANOM-10C;2844;Amortissement mobilier informatique;0;700000;ANOM-10
+2026-12-31;OD;ANOM-10D;6813;Dotation amortissement camera Sony FX6 6 mois 2026;545000;0;ANOM-10
+2026-12-31;OD;ANOM-10D;2842;Amortissement camera Sony FX6;0;545000;ANOM-10

@@ -1,0 +1,13 @@
+Date;Journal;Piece;Compte;Libelle;Debit;Credit;Ref_Anomalie
+2026-11-30;OD;ANOM-02;411;Créance livraison Mme Houéfa 1,5 M 18/11 non facturée ;1500000;0;ANOM-02
+2026-11-30;OD;ANOM-02;706;CA livraison crédits 18/11 réintégrée ;0;1500000;ANOM-02
+2026-11-30;OD;ANOM-03;4492;AIB 1 % subi achats fournisseurs novembre (Indo-Bénin 26 k + Cotonou 19 k) ;45000;0;ANOM-03
+2026-11-30;OD;ANOM-03;4478;AIB reversé DGI 45 k avant 10/12 ;0;45000;ANOM-03
+2026-11-30;OD;ANOM-04;4621;Retrait gérant 250 k frais personnels puisés dans caisse ;250000;0;ANOM-04
+2026-11-30;OD;ANOM-04;5711;Retrait gérant en caisse boutique 250 k ;0;250000;ANOM-04
+2026-11-30;OD;ANOM-05;641;Retenue ITS salaires 150 k (barèmeprogressif : 2 500 + 500) ;3000;0;ANOM-05
+2026-11-30;OD;ANOM-05;5711;Rectification salaires 150 k payés espèces 30/11 sans retenue ;0;3000;ANOM-05
+2026-11-30;OD;ANOM-06;6031;Stockage marchandises nov 2026 (initial 5,4 M → final 6,15 M : +750 k) ;750000;0;ANOM-06
+2026-11-30;OD;ANOM-06;311;Stock final marchandises 30/11 constaté 6,15 M ;0;750000;ANOM-06
+2026-11-30;OD;ANOM-07;5711;Recettes diverses novembre 2026 (ventes encaissées) ;300000;0;
+2026-11-30;OD;ANOM-07;411;Recettes diverses novembre 2026 reportées en créances clients ;0;300000;

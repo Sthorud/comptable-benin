@@ -45,6 +45,16 @@ Pour lancer un audit automatique sur un export Grand Livre CSV (Perfecto / Sage 
 node scripts/audit-gl.mjs grand_livre.csv
 ```
 
+### Santé du skill (recommandé avant tout dossier)
+Avant de traiter un dossier client, vérifie l'intégrité de l'installation :
+```bash
+node scripts/doctor.mjs
+```
+Tous les voyants doivent être au vert : fichiers requis présents et non vides, `PACK_CHATBOT_UNIVERSEL.md` à jour, `.gitignore` confidentiel (`missions/`, `clients/`, `*.csv`), et nombre de règles validées compté.
+
+### Graphe relationnel (Passe 1)
+Chaque dossier de mission produit un graphe léger `01_graph_mission.json` reliant `tiers → piece_e_mecef → compte_syscohada → trésorerie → anomalie_id → écriture_id`, afin de garantir zéro perte de contexte sur les dossiers annuels longs.
+
 ### 2. Dans un Chatbot Grand Public (ChatGPT, Grok, Mistral, Qwen, Claude)
 1. Génère ou télécharge le fichier unique **`PACK_CHATBOT_UNIVERSEL.md`** :
    ```bash

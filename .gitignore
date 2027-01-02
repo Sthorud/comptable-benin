@@ -1,0 +1,4 @@
+# Données clients & missions — ne jamais pousser sur GitHub (confidentialité)
+missions/
+clients/
+*.csv

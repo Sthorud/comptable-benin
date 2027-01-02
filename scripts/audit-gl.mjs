@@ -9,8 +9,17 @@ import fs from 'node:fs';
 
 const filePath = process.argv[2];
 if (!filePath || !fs.existsSync(filePath)) {
-  console.error('❌ Fichier introuvable. Usage : node scripts/audit-gl.mjs grand_livre.csv');
+  console.error('❌ Fichier introuvable. Usage : node scripts/audit-gl.mjs grand_livre.csv [--lock-date YYYY-MM-DD]');
   process.exit(1);
+}
+
+// Verrou ERP : date de clôture (--lock-date YYYY-MM-DD)
+let lockDate = null;
+for (let a = 2; a < process.argv.length; a++) {
+  if (process.argv[a] === '--lock-date' && process.argv[a + 1]) {
+    lockDate = process.argv[a + 1];
+    a++;
+  }
 }
 
 const raw = fs.readFileSync(filePath, 'utf-8').replace(/^\uFEFF/, '').trim();
@@ -192,6 +201,45 @@ for (const e of entries) {
     if (e.debit > 0) {
       addAnom('C4', 'INFO CLÔTURE', `Charge non déductible détectée (${e.compte} : ${e.debit} FCFA — "${e.libelle}") → À réintégrer au résultat fiscal IS/IBA.`, e.lineNum);
     }
+  }
+}
+
+// ============ Verrous métier ERP (OCA) ============
+
+// 1. lock-date : blocage des écritures datées ≤ date de clôture verrouillée
+if (lockDate) {
+  for (const e of entries) {
+    if (e.date && e.date <= lockDate) {
+      addAnom('LOCK-DATE', 'BLOQUANT', `Écriture datée ${e.date} ≤ date de clôture verrouillée ${lockDate} (Pièce "${e.piece}", Ligne ${e.lineNum}).`, e.lineNum);
+    }
+  }
+}
+
+// 2. partner-required : compte tiers (401x / 411x) sans identifiant ni nom explicite dans le libellé
+for (const e of entries) {
+  if ((e.compte.startsWith('401') || e.compte.startsWith('411')) && (e.debit + e.credit > 0)) {
+    const hasName = /[A-Za-zÀ-ÿ]{2,}/.test(e.libelle);
+    const hasId = /\b\d{6,}\b/.test(e.libelle);
+    if (!hasName && !hasId) {
+      addAnom('PARTNER-REQUIRED', 'ALERTE', `Compte tiers ${e.compte} sans identifiant/nom explicite dans le libellé : "${e.libelle}" (Pièce "${e.piece}", Ligne ${e.lineNum}).`, e.lineNum);
+    }
+  }
+}
+
+// 3. netting : même libellé présent en client (411) et en fournisseur (401) → compensation légale
+const byLabel = new Map();
+for (const e of entries) {
+  const key = e.libelle.trim().toLowerCase();
+  if (!key) continue;
+  if (!byLabel.has(key)) byLabel.set(key, new Set());
+  byLabel.get(key).add(e.compte);
+}
+for (const [key, comptes] of byLabel) {
+  const comptesArr = [...comptes];
+  const has411 = comptesArr.some(c => c.startsWith('411'));
+  const has401 = comptesArr.some(c => c.startsWith('401'));
+  if (has411 && has401) {
+    addAnom('NETTING', 'INFO', `Compensation tiers possible : libellé "${key}" présent en client (411) et fournisseur (401) — proposer une compensation légale.`);
   }
 }
 

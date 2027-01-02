@@ -55,6 +55,24 @@ Tous les voyants doivent être au vert : fichiers requis présents et non vides,
 ### Graphe relationnel (Passe 1)
 Chaque dossier de mission produit un graphe léger `01_graph_mission.json` reliant `tiers → piece_e_mecef → compte_syscohada → trésorerie → anomalie_id → écriture_id`, afin de garantir zéro perte de contexte sur les dossiers annuels longs.
 
+### 3. Rapport client (prêt à imprimer en PDF) & Simulateur DGI
+
+Génère un rapport client autonome `05_rapport_client.html` (CSS inclus, `@media print` optimisé) à partir du journal d'une mission :
+```bash
+node scripts/generate-dashboard.mjs missions/<dossier>/03_journal_ecritures.csv
+```
+Il affiche l'en-tête de mission, les KPI clés en FCFA (Produits, Charges, Résultat estimé, TVA nette, Social CNSS/ITS/VPS), le tableau des anomalies chiffrées et la checklist des échéances DGI/CNSS du 10 et du 15.
+
+Option confidentialité (démos commerciales / captures d'écran sans fuite de données, inspiré de `cfo-stack --variant social`) : masque le nom du client et les montants exacts (`[CONFIDENTIEL]`) :
+```bash
+node scripts/generate-dashboard.mjs missions/<dossier>/03_journal_ecritures.csv --anon
+```
+
+Verrou ERP de date de clôture (inspiré d'OCA) : bloque toute écriture datée ≤ à la date de clôture :
+```bash
+node scripts/audit-gl.mjs missions/<dossier>/03_journal_ecritures.csv --lock-date 2026-12-31
+```
+
 ### 2. Dans un Chatbot Grand Public (ChatGPT, Grok, Mistral, Qwen, Claude)
 1. Génère ou télécharge le fichier unique **`PACK_CHATBOT_UNIVERSEL.md`** :
    ```bash
@@ -69,6 +87,7 @@ Chaque dossier de mission produit un graphe léger `01_graph_mission.json` relia
 2. **Mode 2 — Déclarations & Clôture** : Échéances mensuelles du **10** (TVA, AIB, ITS, VPS) et du **15** (CNSS), clôture annuelle en 8 cycles OECCA-Bénin avant le **30 avril** sur `e-Bilan`.
 3. **Mode 3 — Audit Défensif & Contrôle** : Préparation à un contrôle DGI, audit de Grand Livre/Balance selon les 18 règles bloquantes et constitution de la Piste d'Audit Fiable (PAF).
 4. **Mode 4 — Conseil & Opérations Spéciales** : Choix du régime fiscal (`TPS` vs `Réel`), import/transit Port de Cotonou, retraitement du crédit-bail.
+5. **Mode 5 — Simulateur d'Inspecteur DGI — Chiffrage du Risque Fiscal** : encadré « Exposition Contrôle DGI » (droits simples + majorations/pénalités de retard CGI Bénin), rapport client `generate-dashboard.mjs`, option `--anon`, verrou `--lock-date`.
 
 ---
 

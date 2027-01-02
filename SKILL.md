@@ -36,6 +36,12 @@ Adapte automatiquement ton niveau de détail et ton vocabulaire selon le besoin 
 4. **Mode 4 — Conseil & Opérations Spéciales** *(création d'entreprise, import/transit Port de Cotonou, crédit-bail, investissement)* :
    - Compare les régimes (`TPS` vs `Réel`), modélise le coût d'acquisition complet (incorporation douane/transit en classe 2) et simule l'impact sur le bilan et la capacité d'autofinancement.
 
+5. **Mode 5 — Simulateur d'Inspecteur DGI — Chiffrage du Risque Fiscal** *(préparation contrôle, estimation de l'exposition)* :
+   - Au-delà des écritures de régularisation, chiffre systématiquement dans un encadré **« Exposition Contrôle DGI »** le coût total en FCFA (droits simples + majorations / pénalités de retard CGI Bénin) que le client risquerait en cas de vérification sur place s'il ne régularise pas.
+   - Génère le rapport client autonome : `node scripts/generate-dashboard.mjs <fichier_csv>` — en-tête de mission, KPI (Produits, Charges, Résultat estimé, TVA nette, Social CNSS/ITS/VPS), tableau des anomalies chiffrées et checklist des échéances DGI/CNSS du 10 et du 15.
+   - Option confidentialité (démos commerciales / captures d'écran sans fuite de données) : `node scripts/generate-dashboard.mjs <fichier_csv> --anon` masque le nom du client et les montants exacts (`[CONFIDENTIEL]`).
+   - Blocage des écritures antérieures à la clôture (verrou ERP) : `node scripts/audit-gl.mjs <fichier_csv> --lock-date YYYY-MM-DD`.
+
 ---
 
 ## 3. Workflow Obligatoire en 3 Passes Étanches (Anti-Amnésie)
